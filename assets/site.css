@@ -87,12 +87,12 @@ nav a:hover{background:var(--mist);color:var(--ink)}
 .home .hero .cta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
 .home .hero .cta .btn.y{grid-column:1/-1;justify-self:start;min-height:60px;padding:0 30px;font-size:18px}
 .home .hero .cta .btn.w{min-height:46px;font-size:15px;padding:0 18px}
-.home .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--navy-line)}
+.home .stats{display:grid;grid-template-columns:auto auto auto 1fr;margin-top:48px;border-top:1px solid var(--navy-line)}
 .home .stat{padding:18px 14px 0 0;display:flex;flex-direction:column;gap:2px}
 .home .stat+.stat{padding-left:16px;border-left:1px solid var(--navy-line)}
 .home .stat b{font-size:17px;font-weight:800;color:var(--on-navy);white-space:nowrap;letter-spacing:-0.03em;display:flex;align-items:center;gap:7px}
 .home .stat b::before{content:"";width:15px;height:15px;flex:none;background:var(--vis);-webkit-mask:var(--icon-check) center/contain no-repeat;mask:var(--icon-check) center/contain no-repeat}
-.home .stat span{font-size:13.5px;color:var(--on-navy-muted);line-height:1.45}
+.home .stat span{font-size:13.5px;color:var(--on-navy-muted);line-height:1.45;white-space:nowrap}
 .home .hero .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .home .hero .pics figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--navy-deep)}
 .home .hero .pics figure:nth-child(1){transform:translateY(-18px)}
@@ -295,6 +295,34 @@ section:nth-of-type(odd) .panel{background:var(--mist);border-color:transparent}
   .home .hero .txt>:nth-child(4),.sub .hero .eyebrow{animation-delay:.18s}
 }
 
+/* ---------- motion: scroll reveal (JS adds .js-anim only when motion is allowed) ---------- */
+header{transition:box-shadow .3s var(--ease-out)}
+header.scrolled{box-shadow:0 6px 24px -12px oklch(0.22 0.012 250 / .28)}
+.js-anim [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+.js-anim [data-rv].in{opacity:1;transform:none}
+.js-anim section h2[data-rv]{transform:translateY(16px);filter:blur(6px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out),filter .8s var(--ease-out)}
+.js-anim section h2[data-rv].in{filter:none}
+.js-anim .photos>img[data-rv],.js-anim .home .case[data-rv]{transform:translateY(28px) scale(.98)}
+.js-anim .photos>img[data-rv].in,.js-anim .home .case[data-rv].in{transform:none}
+.js-anim .home .case[data-rv].in:hover{transform:translateY(-3px)}
+/* process line draws step by step */
+.js-anim .home .step::after{transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--ease-out);transition-delay:calc(var(--i,0) * 160ms + 250ms)}
+.js-anim .home .step.in::after{transform:scaleX(1)}
+.js-anim .home .step::before{transform:scale(.6);transition:transform .5s var(--ease-out);transition-delay:calc(var(--i,0) * 160ms)}
+.js-anim .home .step.in::before{transform:scale(1)}
+/* hero photos: slow drift after the wipe */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
+  .home .hero .pics figure img{animation:wipe 1.1s var(--ease-out) both,drift 6s var(--ease-out) backwards}
+  .home .hero .pics figure:nth-child(2) img{animation-delay:.08s,.08s}
+  .home .hero .pics figure:nth-child(3) img{animation-delay:.16s,.16s}
+  .home .hero .pics figure:nth-child(4) img{animation-delay:.24s,.24s}
+  .home .hero .pics figure{transition:transform .5s var(--ease-out)}
+  .home .hero .pics figure:hover img{transform:scale(1.04);transition:transform .6s var(--ease-out)}
+  @keyframes ring{0%{box-shadow:0 0 0 0 oklch(0.83 0.075 188 / .55)}100%{box-shadow:0 0 0 14px oklch(0.83 0.075 188 / 0)}}
+  .home .hero .cta .btn.y{animation:lift .8s var(--ease-out) both,ring 1.6s ease-out 1.4s 2}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .wrap{padding:0 28px}
@@ -340,6 +368,8 @@ section:nth-of-type(odd) .panel{background:var(--mist);border-color:transparent}
   .home .step::before{grid-row:span 2;margin:0}
   .home .step small{grid-column:2;margin-top:0}
   .home .step::after{top:44px;bottom:0;left:21px;right:auto;width:2px;height:auto}
+  .js-anim .home .step::after{transform:scaleY(0);transform-origin:center top}
+  .js-anim .home .step.in::after{transform:scaleY(1)}
   .home .step{line-height:1.4;padding-top:2px}
   .home .trust ul{grid-template-columns:1fr}
   .home .trust li:nth-child(n){padding:18px 0;border-left:0;font-size:16.5px}
