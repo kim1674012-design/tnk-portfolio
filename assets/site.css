@@ -74,6 +74,7 @@ header{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:
 header.scrolled{box-shadow:0 1px 0 var(--sep-soft)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
 .logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1.125rem;letter-spacing:-0.03em;color:var(--label);white-space:nowrap}
+@font-face{font-family:"TNK Head";src:url(tnk-head.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"TNK Title";src:url(tnk-title.woff2) format("woff2");font-display:swap}
 .logo b{display:block;padding:4px 8px 4px 0;margin-left:-3px;font:400 1.625rem/1.2 "TNK Title",Pretendard,sans-serif;letter-spacing:-0.01em;transform:skewX(-8deg);transform-origin:0 100%;color:#00406f;background:linear-gradient(95deg,#00406f 10%,#0a6fb5 58%,#0b8076 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-color-scheme:dark){.logo b{color:#fff;background-image:linear-gradient(95deg,#fff 10%,#7cc8ff 60%,#63d8bd 100%)}}
@@ -111,7 +112,11 @@ nav a:hover{color:var(--label);background:var(--gray-btn)}
 .home .hero .wrap{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:48px;align-items:stretch}
 .home .hero .txt{min-width:0}
 .home .hero h1{font-size:clamp(2.1rem,4vw,3.6rem);margin-bottom:20px}
-.home .hero h1 .hl{position:relative;display:block;width:min(100%,430px);aspect-ratio:1200/414;margin:0 0 28px}
+.home .hero h1{container-type:inline-size}
+.home .hero h1 .hs{display:block;width:max-content;white-space:nowrap;font-family:"TNK Head",Pretendard,sans-serif;font-weight:400;line-height:1.1;letter-spacing:-0.01em;font-size:calc(min(100cqw,430px)*0.2062);margin-left:-0.1453em;transform:skewX(-8deg);transform-origin:0 100%;color:#00406f;background:linear-gradient(95deg,#00406f 12%,#0a6fb5 60%,#0b8076 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (prefers-color-scheme:dark){.home .hero h1 .hs{color:#fff;background-image:linear-gradient(95deg,#fff 12%,#7cc8ff 62%,#63d8bd 100%)}}
+@media (forced-colors:active){.home .hero h1 .hs{-webkit-text-fill-color:currentColor}}
+.home .hero h1 .hl{position:relative;display:block;width:min(100%,430px);aspect-ratio:1200/414;margin:0 0 22px}
 .home .hero h1 .hl img{position:absolute;inset:0;display:block;width:100%;height:100%}
 .home .hero p{font-size:clamp(1.0625rem,1.4vw,1.25rem);max-width:30em;line-height:1.6}
 .home .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
