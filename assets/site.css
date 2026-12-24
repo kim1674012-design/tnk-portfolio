@@ -74,7 +74,11 @@ header{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:
 header.scrolled{box-shadow:0 1px 0 var(--sep-soft)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
 .logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1.125rem;letter-spacing:-0.03em;color:var(--label);white-space:nowrap}
-.logo img{display:block;width:auto;height:34px}
+@font-face{font-family:"TNK Title";src:url(tnk-title.woff2) format("woff2");font-display:swap}
+.logo b{display:block;padding:4px 8px 4px 0;margin-left:-3px;font:400 1.625rem/1.2 "TNK Title",Pretendard,sans-serif;letter-spacing:-0.01em;transform:skewX(-8deg);transform-origin:0 100%;color:#00406f;background:linear-gradient(95deg,#00406f 10%,#0a6fb5 58%,#0b8076 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (prefers-color-scheme:dark){.logo b{color:#fff;background-image:linear-gradient(95deg,#fff 10%,#7cc8ff 60%,#63d8bd 100%)}}
+@media (max-width:480px){.logo b{font-size:1.375rem}}
+@media (forced-colors:active){.logo b{-webkit-text-fill-color:currentColor}}
 nav{display:flex;gap:2px;font-size:.9375rem;font-weight:500;margin-left:auto}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--label-2);transition:color .2s var(--ease),background-color .2s var(--ease)}
 nav a:hover{color:var(--label);background:var(--gray-btn)}
